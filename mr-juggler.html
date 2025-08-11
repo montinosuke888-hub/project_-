@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ミスタージャグラー 計算ツール</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 0;
+            margin: 0;
+            background-image: url('ミスタージャグラー.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        /* ナビゲーションメニューのスタイル */
+        .nav-menu {
+            width: 100%;
+            background-color: rgba(85, 85, 85, 0.7);
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .nav-menu a {
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        .nav-menu a:hover {
+            background-color: rgba(51, 51, 51, 0.9);
+        }
+
+        /* 現在ページのボタンのスタイル */
+        .nav-menu a.current-page {
+            background-color: #4CAF50; /* ミスターの色に合わせて緑色に */
+            font-weight: bold;
+        }
+        
+        /* コンテンツコンテナのスタイル */
+        .container {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 300px;
+            margin: 20px 0 0 20px;
+            text-align: left;
+        }
+
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+        }
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .form-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        .form-table td:first-child {
+            font-weight: bold;
+            background-color: rgba(233, 245, 255, 0.8);
+        }
+        input[type="number"] {
+            width: 40%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 48%;
+        }
+        #clearButton {
+            background-color: #f44336;
+        }
+        
+        /* 結果表示ボックスのスタイル */
+        .result-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            max-width: 80%;
+            text-align: left;
+        }
+        .result-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .result-box th, .result-box td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        .result-box th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        /* 閉じるボタンのスタイル */
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-menu">
+        <a href="f-juggler.html">ファンキー</a>
+        <a href="go-juggler.html">GO</a>
+        <a href="happy-juggler.html">ハッピー</a>
+        <a href="i-juggler.html">I'm</a>
+        <a href="jugg-girls.html">ガールズ</a>
+        <a href="mr-juggler.html" class="current-page">ミスター</a>
+        <a href="my-juggler.html">マイ</a>
+        <a href="urumira-jugg.html">ウルミラ</a>
+    </nav>
+
+    <div class="container">
+        <h1>ミスタージャグラー</h1>
+        
+        <table class="form-table">
+            <tr>
+                <td>当選回数</td>
+                <td><input type="number" id="当選回数" class="auto-move"></td>
+            </tr>
+            <tr>
+                <td>32</td>
+                <td><input type="number" id="num32" class="auto-move"></td>
+            </tr>
+            <tr>
+                <td>190</td>
+                <td><input type="number" id="num190_1" class="auto-move"></td>
+            </tr>
+            <tr>
+                <td>50%82</td>
+                <td><input type="number" id="num82" class="auto-move"></td>
+            </tr>
+            <tr>
+                <td>80%190</td>
+                <td><input type="number" id="num190_2" class="auto-move"></td>
+            </tr>
+            <tr>
+                <td>90%272</td>
+                <td><input type="number" id="num272" class="auto-move"></td>
+            </tr>
+            <tr>
+                <td>95%354</td>
+                <td><input type="number" id="num354" class="auto-move"></td>
+            </tr>
+        </table>
+        
+        <div class="button-group">
+            <button onclick="calculateAndShowResult()">計算</button>
+            <button id="clearButton" onclick="clearAll()">全体クリア</button>
+        </div>
+    </div>
+    
+    <div id="result-box" class="result-box">
+        <button class="close-button" onclick="hideResult()">×</button>
+        <h2>計算結果</h2>
+        <h3>比較割合</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>値</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>比較割合</td>
+                    <td id="compRatio1"></td>
+                </tr>
+                <tr>
+                    <td>32</td>
+                    <td id="compRatio2"></td>
+                </tr>
+                <tr>
+                    <td>50%82</td>
+                    <td id="compRatio3"></td>
+                </tr>
+                <tr>
+                    <td>80%190</td>
+                    <td id="compRatio4"></td>
+                </tr>
+                <tr>
+                    <td>90%272</td>
+                    <td id="compRatio5"></td>
+                </tr>
+                <tr>
+                    <td>95%354</td>
+                    <td id="compRatio6"></td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>全体比較</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>値</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>合計値</td>
+                    <td id="totalSum"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="mr-juggler.js"></script>
+</body>
+</html>
